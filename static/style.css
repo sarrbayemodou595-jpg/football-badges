@@ -1,0 +1,106 @@
+:root {
+  --turf: #14553a;
+  --turf-dark: #0d3b28;
+  --chalk: #f4f7f5;
+  --ink: #15231c;
+  --card: #ffd400;
+  --alert: #b3261e;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--chalk);
+  color: var(--ink);
+  font: 16px/1.5 "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--turf);
+  color: #fff;
+  border-bottom: 4px solid #fff;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: "Arial Narrow", "Roboto Condensed", sans-serif;
+}
+
+.upload input { margin-left: 0.5rem; }
+
+#message { margin: 0; padding: 0.75rem 1.5rem; font-weight: bold; }
+#message.error { color: var(--alert); }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.pitch { background: var(--turf-dark); color: #fff; padding: 8px; }
+#empty { margin: 0; padding: 6rem 1rem; text-align: center; }
+#help { margin: 0.5rem 0 0; font-size: 0.9rem; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: pinch-zoom;
+}
+
+#players {
+  list-style: none;
+  padding: 0;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+#players li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.6rem 0.4rem;
+  border-bottom: 1px solid #c8d5ce;
+}
+
+#players li.selected { background: #fff3a8; }
+#players input[type="text"] { width: 100%; font: inherit; padding: 0.25rem; }
+#players input[type="color"] { width: 2.2rem; height: 2.2rem; padding: 0; border: 0; }
+#players input[type="range"] { grid-column: 1 / -1; width: 100%; }
+
+button, .button { font: inherit; cursor: pointer; }
+
+#process, .button {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+
+#process:disabled { opacity: 0.45; cursor: not-allowed; }
+.button { background: #fff; margin-top: 1rem; }
+progress { width: 100%; margin-top: 0.75rem; accent-color: var(--turf); }
+#warnings { color: var(--alert); padding-left: 1.2rem; }
+
+:focus-visible { outline: 3px solid #00a6c7; outline-offset: 2px; }
+
+@media (max-width: 800px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 0 0.75rem 1rem; }
+}
