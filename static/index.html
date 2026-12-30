@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feuille de match vidéo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Feuille de match vidéo</h1>
+    <label class="upload">
+      Choisir une vidéo MP4
+      <input id="file" type="file" accept="video/mp4,.mp4">
+    </label>
+  </header>
+
+  <p id="message" role="status">Choisissez une vidéo pour commencer.</p>
+
+  <main>
+    <section class="pitch">
+      <p id="empty">La première image de la vidéo s'affichera ici.</p>
+      <canvas id="canvas" tabindex="0" hidden
+              aria-label="Première image : cliquez au centre de chaque tête"></canvas>
+      <p id="help" hidden>
+        Cliquez au centre d'une tête pour ajouter un joueur. Faites glisser un
+        masque pour le déplacer. Au clavier : flèches pour ajuster, Suppr pour retirer.
+      </p>
+    </section>
+
+    <aside>
+      <h2>Joueurs <span id="count">0</span></h2>
+      <ol id="players"></ol>
+      <button id="process" type="button" disabled>Créer la vidéo</button>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <ul id="warnings"></ul>
+      <a id="download" class="button" hidden>Télécharger la vidéo</a>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
